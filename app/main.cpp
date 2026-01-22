@@ -1,8 +1,10 @@
 #include "calculator.h"
 #include "logger.h"
+#include "widget.h"
 #include <iostream>
+#include <QApplication>
 
-int main() {
+int main(int argc, char *argv[]) {
     Logger::log("Starting application...");
 
     // Использование статической библиотеки (Calculator)
@@ -24,5 +26,9 @@ int main() {
     std::cout << "Logger version: " << Logger::getVersion() << std::endl;
 
     Logger::log("Application finished");
+    const QApplication app(argc, argv);
+    Widget w;
+    w.show();
+    app.exec();
     return 0;
 }
